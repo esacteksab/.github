@@ -1,7 +1,7 @@
 version: 2
 
 multi-ecosystem-groups:
-  app-dependencies:
+  dev-dependencies:
     schedule:
       interval: daily
     labels:
@@ -11,7 +11,7 @@ updates:
   - package-ecosystem: pip
     directory: /
     patterns: ["*"]
-    multi-ecosystem-group: app-dependencies
+    multi-ecosystem-group: dev-dependencies
     cooldown:
       default-days: 7
       semver-major-days: 30
@@ -20,7 +20,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     patterns: ["*"]
-    multi-ecosystem-group: app-dependencies
+    multi-ecosystem-group: dev-dependencies
     cooldown:
       default-days: 7
       semver-major-days: 30
@@ -40,10 +40,12 @@ updates:
         patterns:
           - github/codeql-action/*
 
-  - package-ecosystem: pre-commit # zizmor: ignore[dependabot-cooldown]
+  - package-ecosystem: pre-commit
     directory: /
     labels:
       - dependencies
       - dev
     schedule:
       interval: daily
+    cooldown:
+      default-days: 7
